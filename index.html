@@ -1,0 +1,1174 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="description" content="The official Skyline social app. Share your thoughts, connect with people and discover your community. Download Skyline for Android.">
+<title>Skyline | Your world. Your people.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ color-scheme:light;
+ --bg:#f4f6f8;
+ --panel:#fff;
+ --panel2:#edf0f3;
+ --line:rgba(24,32,43,.12);
+ --white:#171c24;
+ --muted:#687382;
+ --silver:#aeb8c4;
+ --accent:#202833;
+ --max:1160px;
+}
+
+*{box-sizing:border-box}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:90px;
+}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--white);
+ font:16px/1.65 "DM Sans",sans-serif;
+ overflow-x:hidden;
+}
+
+a{color:inherit;text-decoration:none}
+button,a{-webkit-tap-highlight-color:transparent}
+
+a:focus-visible,button:focus-visible{
+ outline:2px solid #778493;
+ outline-offset:4px;
+}
+
+.wrap{
+ width:min(var(--max),calc(100% - 44px));
+ margin:auto;
+}
+
+/* Animated page background */
+
+body:before,
+body:after{
+ content:"";
+ position:fixed;
+ z-index:-2;
+ pointer-events:none;
+ border-radius:50%;
+ filter:blur(85px);
+ opacity:.65;
+}
+
+body:before{
+ width:480px;
+ height:480px;
+ top:-150px;
+ left:-160px;
+ background:radial-gradient(circle,#cbd5e1 0%,#e8edf3 45%,transparent 72%);
+ animation:ambientOne 19s ease-in-out infinite alternate;
+}
+
+body:after{
+ width:550px;
+ height:550px;
+ right:-200px;
+ top:35%;
+ background:radial-gradient(circle,#d8e0e9 0%,#eef1f5 48%,transparent 72%);
+ animation:ambientTwo 23s ease-in-out infinite alternate;
+}
+
+.bg-motion{
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ overflow:hidden;
+}
+
+.bg-motion:before{
+ content:"";
+ position:absolute;
+ width:520px;
+ height:520px;
+ left:45%;
+ bottom:-350px;
+ border-radius:50%;
+ background:radial-gradient(circle,#c7d1dd 0%,#e9edf2 48%,transparent 72%);
+ filter:blur(85px);
+ animation:ambientThree 21s ease-in-out infinite alternate;
+}
+
+.bg-motion:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background-image:
+ linear-gradient(rgba(30,40,52,.018) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(30,40,52,.018) 1px,transparent 1px);
+ background-size:58px 58px;
+ mask-image:linear-gradient(#000,transparent 85%);
+}
+
+@keyframes ambientOne{
+ 0%{transform:translate(0,0) scale(1)}
+ 50%{transform:translate(160px,100px) scale(1.18)}
+ 100%{transform:translate(60px,210px) scale(.92)}
+}
+
+@keyframes ambientTwo{
+ 0%{transform:translate(0,0) scale(1)}
+ 50%{transform:translate(-170px,-100px) scale(1.15)}
+ 100%{transform:translate(-80px,130px) scale(.9)}
+}
+
+@keyframes ambientThree{
+ 0%{transform:translate(-100px,0) scale(.9)}
+ 100%{transform:translate(180px,-170px) scale(1.2)}
+}
+
+/* Header */
+
+header{
+ position:relative;
+ overflow:hidden;
+ background:linear-gradient(180deg,rgba(255,255,255,.76),rgba(238,241,245,.65));
+}
+
+header:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background-image:
+ linear-gradient(rgba(30,40,52,.035) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(30,40,52,.035) 1px,transparent 1px);
+ background-size:58px 58px;
+ mask-image:linear-gradient(#000,transparent 78%);
+ pointer-events:none;
+}
+
+nav{
+ height:82px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ position:relative;
+ z-index:2;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ font:800 21px Manrope,sans-serif;
+ letter-spacing:-.7px;
+}
+
+.logo{
+ width:38px;
+ height:38px;
+ border-radius:12px;
+ background:linear-gradient(145deg,#f5f7fa,#8995a4);
+ display:grid;
+ place-items:center;
+ color:#080a0e;
+ box-shadow:0 5px 22px #dce5f022;
+}
+
+.logo svg{width:23px;height:23px}
+
+.navlinks{
+ display:flex;
+ align-items:center;
+ gap:30px;
+ color:#596575;
+ font-size:14px;
+}
+
+.navlinks a:hover{color:#111820}
+
+.navcta{
+ border:1px solid rgba(24,32,43,.18);
+ padding:10px 18px;
+ border-radius:999px;
+ color:#171c24!important;
+ background:rgba(255,255,255,.72);
+}
+
+/* Hero */
+
+.hero{
+ text-align:center;
+ position:relative;
+ padding:68px 0 0;
+ z-index:1;
+}
+
+.eyebrow{
+ display:inline-flex;
+ align-items:center;
+ gap:9px;
+ padding:7px 13px;
+ border:1px solid var(--line);
+ border-radius:999px;
+ background:rgba(255,255,255,.72);
+ color:#596575;
+ font-size:12px;
+ letter-spacing:1.5px;
+ text-transform:uppercase;
+}
+
+.eyebrow:before{
+ content:"";
+ width:6px;
+ height:6px;
+ border-radius:50%;
+ background:#aebdce;
+ box-shadow:0 0 12px #aebdce;
+}
+
+h1,h2,h3{
+ font-family:Manrope,sans-serif;
+ letter-spacing:-.045em;
+ line-height:1.08;
+ margin:0;
+}
+
+h1{
+ font-size:clamp(46px,7vw,82px);
+ font-weight:800;
+ margin:25px auto 18px;
+ max-width:900px;
+}
+
+h1 span{
+ display:block;
+ color:#778493;
+}
+
+.lead{
+ max-width:620px;
+ margin:0 auto;
+ color:#667281;
+ font-size:18px;
+}
+
+.actions{
+ display:flex;
+ justify-content:center;
+ gap:13px;
+ flex-wrap:wrap;
+ margin-top:30px;
+}
+
+.btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:11px;
+ padding:15px 23px;
+ border-radius:13px;
+ font-weight:800;
+ transition:transform .2s,background .2s;
+ border:1px solid transparent;
+}
+
+.btn:hover{transform:translateY(-3px)}
+
+.btn.primary{
+ background:linear-gradient(135deg,#252e39,#111820);
+ color:#fff;
+ box-shadow:0 12px 30px #29354424;
+}
+
+.btn.secondary{
+ border-color:rgba(24,32,43,.16);
+ background:rgba(255,255,255,.75);
+ color:#26313e;
+}
+
+.btn svg{width:19px;height:19px}
+
+.note{
+ font-size:12px;
+ color:#77818e;
+ margin:14px 0 0;
+}
+
+/* Phone showcase */
+
+.showcase{
+ height:555px;
+ display:flex;
+ align-items:flex-start;
+ justify-content:center;
+ position:relative;
+ margin:48px auto 0;
+ max-width:900px;
+}
+
+.glow{
+ position:absolute;
+ width:520px;
+ height:330px;
+ top:120px;
+ border-radius:50%;
+ background:#aebdce38;
+ filter:blur(85px);
+ animation:glowMove 8s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove{
+ from{transform:translateX(-35px) scale(.95)}
+ to{transform:translateX(35px) scale(1.1)}
+}
+
+.phone{
+ position:relative;
+ z-index:1;
+ width:248px;
+ padding:8px;
+ border:1px solid #77818b66;
+ border-radius:36px;
+ background:linear-gradient(145deg,#343b45,#080a0d 35%,#222832);
+ box-shadow:0 35px 90px #000b,0 0 0 1px #ffffff0c inset;
+}
+
+.phone.center{
+ width:270px;
+ z-index:3;
+ animation:float 6s ease-in-out infinite;
+}
+
+.phone.left{
+ transform:rotate(-9deg) translate(18px,64px);
+ margin-right:-16px;
+}
+
+.phone.right{
+ transform:rotate(9deg) translate(-18px,64px);
+ margin-left:-16px;
+}
+
+.screen{
+ height:490px;
+ border-radius:29px;
+ background:#f6f7f9;
+ color:#171b22;
+ overflow:hidden;
+ padding:16px 13px;
+ font:12px/1.4 "DM Sans",sans-serif;
+}
+
+.center .screen{height:530px}
+
+.apphead{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ font:800 17px Manrope;
+ margin-bottom:16px;
+}
+
+.appmark{
+ width:25px;
+ height:25px;
+ border-radius:50%;
+ background:#dfe4ea;
+ display:grid;
+ place-items:center;
+}
+
+.stories{
+ display:flex;
+ gap:9px;
+ margin-bottom:17px;
+}
+
+.story{
+ width:39px;
+ height:39px;
+ border-radius:50%;
+ padding:3px;
+ border:2px solid #858f9c;
+}
+
+.story i{
+ display:block;
+ width:100%;
+ height:100%;
+ border-radius:50%;
+ background:linear-gradient(145deg,#b7c1cd,#596575);
+}
+
+.story:nth-child(2) i{background:linear-gradient(145deg,#d9dfe6,#8793a2)}
+.story:nth-child(3) i{background:linear-gradient(145deg,#aeb8c5,#4c5664)}
+.story:nth-child(4) i{background:linear-gradient(145deg,#e2e6eb,#8994a1)}
+
+.post{
+ background:#fff;
+ border:1px solid #e7e9ed;
+ border-radius:14px;
+ padding:10px;
+ margin-bottom:11px;
+}
+
+.user{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ font-weight:800;
+ margin-bottom:9px;
+}
+
+.avatar{
+ width:25px;
+ height:25px;
+ border-radius:50%;
+ background:linear-gradient(145deg,#d6dce4,#707d8d);
+}
+
+.photo{
+ height:132px;
+ border-radius:9px;
+ background:linear-gradient(160deg,#d9e0e8 0%,#8b98a8 48%,#303a48 100%);
+ position:relative;
+ overflow:hidden;
+}
+
+.photo:before{
+ content:"";
+ position:absolute;
+ width:180px;
+ height:110px;
+ border-radius:50%;
+ background:#eef1f5;
+ opacity:.55;
+ left:-35px;
+ top:68px;
+}
+
+.photo:after{
+ content:"";
+ position:absolute;
+ width:190px;
+ height:110px;
+ border-radius:50%;
+ background:#475363;
+ right:-50px;
+ top:90px;
+}
+
+.postline{
+ height:6px;
+ background:#e7e9ed;
+ border-radius:5px;
+ margin-top:9px;
+ width:78%;
+}
+
+.postline.short{width:48%}
+
+.icons{
+ display:flex;
+ gap:12px;
+ margin-top:9px;
+ color:#626d7b;
+ font-size:14px;
+}
+
+.profilehead{
+ text-align:center;
+ padding:24px 0 17px;
+}
+
+.bigavatar{
+ width:67px;
+ height:67px;
+ border-radius:50%;
+ margin:auto auto 9px;
+ background:linear-gradient(145deg,#dce2e9,#667384);
+}
+
+.profilehead b{display:block;font-size:14px}
+.profilehead span{color:#7d8793}
+
+.stats{
+ display:flex;
+ justify-content:space-around;
+ text-align:center;
+ padding:12px;
+ border-block:1px solid #e7e9ed;
+}
+
+.stats b{display:block;font-size:14px}
+.stats span{font-size:10px;color:#7d8793}
+
+.gridphotos{
+ display:grid;
+ grid-template-columns:1fr 1fr 1fr;
+ gap:4px;
+ margin-top:12px;
+}
+
+.gridphotos i{
+ height:92px;
+ background:linear-gradient(145deg,#d9e0e8,#657386);
+ border-radius:4px;
+}
+
+.gridphotos i:nth-child(2){background:linear-gradient(145deg,#aeb9c7,#3d4857)}
+.gridphotos i:nth-child(3){background:linear-gradient(145deg,#e4e8ed,#8995a4)}
+
+.comment{
+ display:flex;
+ gap:8px;
+ align-items:flex-start;
+ margin:15px 0;
+}
+
+.comment .avatar{flex:none}
+
+.bubble{
+ background:#edf0f3;
+ border-radius:12px;
+ padding:9px 10px;
+ flex:1;
+ color:#596472;
+}
+
+.bubble b{
+ display:block;
+ color:#202630;
+ margin-bottom:3px;
+}
+
+.section{padding:100px 0}
+
+.sectionhead{
+ text-align:center;
+ max-width:690px;
+ margin:0 auto 48px;
+}
+
+.kicker{
+ font-size:12px;
+ text-transform:uppercase;
+ letter-spacing:2px;
+ color:#9ba6b4;
+ font-weight:800;
+}
+
+.section h2{
+ font-size:clamp(34px,5vw,53px);
+ margin:12px 0;
+}
+
+.sectionhead p,.featurecopy p{
+ color:var(--muted);
+ font-size:17px;
+}
+
+.featuregrid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:16px;
+}
+
+.feature{
+ padding:27px;
+ border:1px solid var(--line);
+ border-radius:22px;
+ background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(240,243,246,.88));
+ min-height:205px;
+ box-shadow:0 12px 35px rgba(32,44,58,.045);
+ transition:transform .3s,box-shadow .3s;
+}
+
+.feature:hover{
+ transform:translateY(-6px);
+ box-shadow:0 20px 45px rgba(32,44,58,.09);
+}
+
+.featureicon{
+ width:43px;
+ height:43px;
+ border-radius:13px;
+ background:#e8edf3;
+ color:#10141a;
+ display:grid;
+ place-items:center;
+ margin-bottom:22px;
+}
+
+.featureicon svg{width:21px;height:21px}
+
+.feature h3{
+ font-size:20px;
+ margin-bottom:9px;
+ letter-spacing:-.03em;
+}
+
+.feature p{
+ color:#687382;
+ font-size:14px;
+ margin:0;
+}
+
+.split{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:65px;
+ align-items:center;
+}
+
+.featurecopy h2{
+ font-size:clamp(34px,4.5vw,52px);
+ margin:13px 0;
+}
+
+.featurecopy p{max-width:470px}
+
+.visual{
+ min-height:330px;
+ border:1px solid var(--line);
+ border-radius:28px;
+ background:radial-gradient(circle at 50% 35%,#cbd4df88,transparent 58%),linear-gradient(145deg,#ffffff,#e9edf2);
+ display:grid;
+ place-items:center;
+ position:relative;
+ overflow:hidden;
+}
+
+.visual:before,.visual:after{
+ content:"";
+ position:absolute;
+ border:1px solid #ffffff75;
+ border-radius:50%;
+ animation:visualPulse 8s ease-in-out infinite alternate;
+}
+
+.visual:before{width:240px;height:240px}
+.visual:after{width:310px;height:310px;animation-delay:2s}
+
+@keyframes visualPulse{
+ from{transform:scale(.9);opacity:.4}
+ to{transform:scale(1.1);opacity:1}
+}
+
+.mini-card{
+ position:relative;
+ z-index:1;
+ width:240px;
+ padding:20px;
+ border:1px solid rgba(35,46,60,.12);
+ border-radius:20px;
+ background:rgba(255,255,255,.82);
+ backdrop-filter:blur(15px);
+ box-shadow:0 25px 70px #34425520;
+}
+
+.mini-card .avatar{width:36px;height:36px}
+.mini-card .user{color:#202833}
+.mini-card p{font-size:13px;color:#687382}
+.mini-actions{display:flex;gap:16px;color:#485564;font-size:13px}
+
+/* Installation */
+
+.install{
+ padding:78px 0;
+ background:linear-gradient(180deg,rgba(233,237,242,.88),rgba(247,248,250,.86));
+ border-block:1px solid var(--line);
+}
+
+.installbox{text-align:center}
+
+.installbox h2{
+ font-size:clamp(34px,5vw,54px);
+ margin:12px 0;
+}
+
+.installbox>p{
+ color:#687382;
+ margin:0 auto 35px;
+ max-width:580px;
+}
+
+.steps{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ text-align:left;
+}
+
+.step{
+ padding:25px;
+ border:1px solid rgba(24,32,43,.11);
+ border-radius:18px;
+ background:rgba(255,255,255,.78);
+}
+
+.num{
+ width:35px;
+ height:35px;
+ border-radius:11px;
+ background:#e6ebf1;
+ color:#10141a;
+ display:grid;
+ place-items:center;
+ font-weight:800;
+ margin-bottom:18px;
+}
+
+.step h3{font-size:18px}
+.step p{font-size:14px;color:#687382;margin-bottom:0}
+
+/* FAQ */
+
+.faq{max-width:780px;margin:auto}
+
+.faq details{
+ border:1px solid var(--line);
+ border-radius:15px;
+ padding:18px 20px;
+ background:rgba(255,255,255,.88);
+ margin:10px 0;
+}
+
+.faq summary{
+ cursor:pointer;
+ font-weight:700;
+ list-style:none;
+}
+
+.faq summary::-webkit-details-marker{display:none}
+
+.faq summary:after{
+ content:"+";
+ float:right;
+ color:#aeb8c5;
+ font-size:20px;
+}
+
+.faq details[open] summary:after{content:"−"}
+
+.faq details p{
+ color:#687382;
+ margin:12px 0 0;
+ font-size:14px;
+}
+
+/* Final download section */
+
+.final{padding:20px 0 90px}
+
+.finalbox{
+ text-align:center;
+ padding:65px 25px;
+ border:1px solid rgba(24,32,43,.12);
+ border-radius:30px;
+ background:radial-gradient(ellipse at 50% 0%,#c5cfdb88,transparent 65%),linear-gradient(145deg,#ffffff,#edf1f5);
+ box-shadow:0 20px 55px rgba(32,44,58,.06);
+}
+
+.finalbox h2{
+ font-size:clamp(34px,5vw,55px);
+ margin-bottom:14px;
+}
+
+.finalbox p{
+ color:#687382;
+ margin:0 auto 25px;
+}
+
+/* Footer and company branding */
+
+footer{
+ border-top:1px solid var(--line);
+ padding:25px 0;
+ color:#687382;
+ font-size:13px;
+ background:rgba(255,255,255,.48);
+}
+
+.foot{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
+}
+
+.footlinks{display:flex;gap:20px}
+
+.company-brand{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:2px;
+ margin-top:14px;
+ letter-spacing:2px;
+}
+
+.company-brand strong{
+ font:800 12px Manrope,sans-serif;
+ color:#303b49;
+}
+
+.company-brand span{
+ font-size:9px;
+ letter-spacing:2.5px;
+ color:#8994a2;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-13px)}
+}
+
+/* Responsive */
+
+@media(max-width:760px){
+ .wrap{width:min(100% - 30px,var(--max))}
+ .navlinks a:not(.navcta){display:none}
+ .hero{padding-top:48px}
+ .lead{font-size:16px}
+ .showcase{
+  height:445px;
+  margin-top:38px;
+  transform:scale(.82);
+  transform-origin:top center;
+  width:120%;
+  margin-left:-10%;
+ }
+ .phone{width:220px}
+ .phone.center{width:240px}
+ .screen{height:440px}
+ .center .screen{height:475px}
+ .phone.left,.phone.right{
+  transform:scale(.9) rotate(-8deg) translate(22px,65px);
+ }
+ .phone.right{
+  transform:scale(.9) rotate(8deg) translate(-22px,65px);
+ }
+ .section{padding:72px 0}
+ .featuregrid{grid-template-columns:1fr}
+ .feature{min-height:auto}
+ .split{grid-template-columns:1fr;gap:28px}
+ .visual{min-height:280px}
+ .steps{grid-template-columns:1fr}
+ .foot{flex-direction:column;text-align:center}
+ .footlinks{flex-wrap:wrap;justify-content:center}
+}
+
+@media(max-width:390px){
+ h1{font-size:43px}
+ .showcase{
+  transform:scale(.7);
+  height:380px;
+  width:140%;
+  margin-left:-20%;
+ }
+ .actions .btn{width:100%}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  animation:none!important;
+  scroll-behavior:auto!important;
+  transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-motion" aria-hidden="true"></div>
+
+<header id="top">
+<div class="wrap">
+<nav>
+<a class="brand" href="#top" aria-label="Skyline home">
+<span class="logo">
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+<path d="M4 18V6h3v9h4V9h3v6h3V4h3v14H4Z" fill="currentColor"/>
+</svg>
+</span>
+Skyline
+</a>
+
+<div class="navlinks">
+<a href="#features">Features</a>
+<a href="#install">How to install</a>
+<a href="#faq">FAQ</a>
+<a class="navcta" href="#download">Get the app</a>
+</div>
+</nav>
+
+<section class="hero">
+<div class="eyebrow">The social space for everyone</div>
+
+<h1>Your world.<span>Your people.</span></h1>
+
+<p class="lead">Share what matters, follow the people you care about and find your place in the conversation. Welcome to Skyline.</p>
+
+<div class="actions">
+<a class="btn primary js-download" href="https://github.com/YFInfinia/SkyLine/releases/tag/v1.0.0">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M12 3v12m0 0 5-5m-5 5-5-5M4 17v3h16v-3"/>
+</svg>
+Download for Android
+</a>
+
+<a class="btn secondary" href="#features">Explore Skyline <span aria-hidden="true">↘</span></a>
+</div>
+
+<p class="note">Free Android download. Latest release hosted on GitHub.</p>
+
+<div class="showcase" aria-label="Illustrative Skyline app screens">
+<div class="glow"></div>
+
+<div class="phone left">
+<div class="screen">
+<div class="apphead">Your profile <span class="appmark">•••</span></div>
+<div class="profilehead">
+<div class="bigavatar"></div>
+<b>Your Name</b>
+<span>@yourhandle</span>
+</div>
+<div class="stats">
+<div><b>128</b><span>Posts</span></div>
+<div><b>1.2k</b><span>Followers</span></div>
+<div><b>340</b><span>Following</span></div>
+</div>
+<div class="gridphotos">
+<i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+</div>
+</div>
+
+<div class="phone center">
+<div class="screen">
+<div class="apphead">Skyline <span class="appmark">✦</span></div>
+<div class="stories">
+<span class="story"><i></i></span>
+<span class="story"><i></i></span>
+<span class="story"><i></i></span>
+<span class="story"><i></i></span>
+</div>
+
+<div class="post">
+<div class="user"><i class="avatar"></i> Ayesha</div>
+<div class="photo"></div>
+<div class="icons">♡　◯　↗</div>
+<div class="postline"></div>
+<div class="postline short"></div>
+</div>
+
+<div class="post">
+<div class="user"><i class="avatar"></i> Bilal</div>
+<div class="photo" style="height:105px;background:linear-gradient(145deg,#cbd3dc,#596879 55%,#202a37)"></div>
+<div class="icons">♡　◯　↗</div>
+<div class="postline"></div>
+</div>
+</div>
+</div>
+
+<div class="phone right">
+<div class="screen">
+<div class="apphead">Comments <span class="appmark">•••</span></div>
+<div class="photo" style="height:155px"></div>
+
+<div class="comment">
+<i class="avatar"></i>
+<div class="bubble"><b>Sara</b>That looks amazing!</div>
+</div>
+
+<div class="comment">
+<i class="avatar"></i>
+<div class="bubble"><b>Hamza</b>Where was this taken?</div>
+</div>
+
+<div class="comment">
+<i class="avatar"></i>
+<div class="bubble"><b>You</b>Right here in our city.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</header>
+
+<main>
+
+<section class="section wrap" id="features">
+<div class="sectionhead">
+<div class="kicker">Made to connect</div>
+<h2>A social space that feels yours.</h2>
+<p>Everything you need to share your world and keep up with the people who make it interesting.</p>
+</div>
+
+<div class="featuregrid">
+
+<article class="feature">
+<div class="featureicon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M4 5h16v14H4zM4 9h16M8 5v4"/>
+</svg>
+</div>
+<h3>Your own profile</h3>
+<p>Make your profile yours, share updates and let people discover what you post.</p>
+</article>
+
+<article class="feature">
+<div class="featureicon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.8 8.8 0 0 1-3.5-.7L4 20l1.4-3.7A7.2 7.2 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z"/>
+</svg>
+</div>
+<h3>Real conversations</h3>
+<p>Comment, reply and join conversations around the posts you care about.</p>
+</article>
+
+<article class="feature">
+<div class="featureicon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>
+</svg>
+</div>
+<h3>Discover more</h3>
+<p>Explore posts, find new voices and follow people who share your interests.</p>
+</article>
+
+</div>
+</section>
+
+<section class="section wrap">
+<div class="split">
+<div class="featurecopy">
+<div class="kicker">Your feed</div>
+<h2>Catch up on what matters.</h2>
+<p>See updates from the people you follow, react to posts and share your own thoughts with the Skyline community.</p>
+</div>
+
+<div class="visual">
+<div class="mini-card">
+<div class="user"><i class="avatar"></i> Skyline community</div>
+<p>A place for your thoughts, your moments and the people you want to share them with.</p>
+<div class="mini-actions">
+<span>♡ Like</span>
+<span>◯ Comment</span>
+<span>↗ Share</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="install" id="install">
+<div class="wrap installbox">
+<div class="kicker">Get started</div>
+<h2>Install in a few simple steps.</h2>
+<p>Download the official Android package and follow these steps to start using Skyline.</p>
+
+<div class="steps">
+<article class="step">
+<div class="num">01</div>
+<h3>Download</h3>
+<p>Tap the download button and save the Skyline APK to your Android phone.</p>
+</article>
+
+<article class="step">
+<div class="num">02</div>
+<h3>Allow installation</h3>
+<p>Open the APK. If Android asks, allow your browser or file manager to install apps.</p>
+</article>
+
+<article class="step">
+<div class="num">03</div>
+<h3>Create your account</h3>
+<p>Open Skyline, sign up and start connecting with the community.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section wrap" id="faq">
+<div class="faq">
+<div class="sectionhead">
+<div class="kicker">Need to know</div>
+<h2>Questions, answered.</h2>
+</div>
+
+<details>
+<summary>Is Skyline free?</summary>
+<p>Yes. You can download the Android app for free from the official release page.</p>
+</details>
+
+<details>
+<summary>Why is Skyline not on Google Play?</summary>
+<p>Skyline is currently distributed through its official website and GitHub release page.</p>
+</details>
+
+<details>
+<summary>Why does Android show an installation warning?</summary>
+<p>Android may show a warning when an app is installed outside Google Play. Only install the APK if it comes from the official Skyline release page.</p>
+</details>
+
+<details>
+<summary>Can I install Skyline on iPhone?</summary>
+<p>This download is for Android. An iPhone version is not provided here.</p>
+</details>
+</div>
+</section>
+
+<section class="final wrap" id="download">
+<div class="finalbox">
+<div class="kicker">Your next connection starts here</div>
+<h2>Find your people on Skyline.</h2>
+<p>Download Skyline for Android and join the conversation.</p>
+
+<a class="btn primary js-download" href="https://github.com/YFInfinia/SkyLine/releases/tag/v1.0.0">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M12 3v12m0 0 5-5m-5 5-5-5M4 17v3h16v-3"/>
+</svg>
+Download Skyline
+</a>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap foot">
+<a class="brand" href="#top">
+<span class="logo">
+<svg viewBox="0 0 24 24" fill="none">
+<path d="M4 18V6h3v9h4V9h3v6h3V4h3v14H4Z" fill="currentColor"/>
+</svg>
+</span>
+Skyline
+</a>
+
+<span>© 2026 Skyline. All rights reserved.</span>
+
+<div class="footlinks">
+<a href="#faq">Help</a>
+<a href="https://github.com/YFInfinia/SkyLine">GitHub</a>
+</div>
+</div>
+
+<div class="company-brand">
+<strong>YF INFINIA</strong>
+<span>INFINITE POSSIBILITIES</span>
+</div>
+</footer>
+
+</body>
+</html>
