@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -186,7 +185,7 @@ nav{
 .navlinks{
  display:flex;
  align-items:center;
- gap:30px;
+ gap:26px;
  color:#596575;
  font-size:14px;
 }
@@ -199,6 +198,7 @@ nav{
  border-radius:999px;
  color:#171c24!important;
  background:rgba(255,255,255,.72);
+ font-weight:600;
 }
 
 /* Hero */
@@ -291,6 +291,13 @@ h1 span{
  border-color:rgba(24,32,43,.16);
  background:rgba(255,255,255,.75);
  color:#26313e;
+}
+
+.btn.studio-btn{
+ background:linear-gradient(135deg,#18181f,#09090d);
+ color:#f4d492;
+ border:1px solid rgba(232,195,126,.35);
+ box-shadow:0 12px 30px rgba(15,18,24,.18);
 }
 
 .btn svg{width:19px;height:19px}
@@ -679,6 +686,107 @@ h1 span{
 .mini-card p{font-size:13px;color:#687382}
 .mini-actions{display:flex;gap:16px;color:#485564;font-size:13px}
 
+/* Advertiser Banner */
+
+.advertiser-wrap{
+ padding:20px 0 40px;
+}
+
+.advertiser-box{
+ display:grid;
+ grid-template-columns:1.2fr .8fr;
+ gap:32px;
+ align-items:center;
+ padding:48px 44px;
+ border-radius:30px;
+ background:radial-gradient(circle at 85% 20%,rgba(232,195,126,.16),transparent 55%),linear-gradient(145deg,#13151b,#0a0b0e);
+ color:#f7f5f0;
+ border:1px solid rgba(232,195,126,.22);
+ box-shadow:0 25px 60px rgba(17,24,32,.14);
+}
+
+.advertiser-badge{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ padding:6px 14px;
+ border-radius:999px;
+ background:rgba(232,195,126,.14);
+ color:#e8c37e;
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:1.2px;
+ text-transform:uppercase;
+ margin-bottom:16px;
+}
+
+.advertiser-box h2{
+ font-size:clamp(30px,4.2vw,44px);
+ color:#f7f5f0;
+ margin-bottom:14px;
+}
+
+.advertiser-box h2 span{
+ color:#e8c37e;
+}
+
+.advertiser-box p{
+ color:#9d9ba6;
+ font-size:16px;
+ max-width:50ch;
+ margin:0 0 26px;
+}
+
+.btn.gold{
+ background:linear-gradient(135deg,#fff0cc,#e8c37e);
+ color:#141005;
+ box-shadow:0 10px 30px rgba(232,195,126,.22);
+}
+
+.ad-preview{
+ background:#111116;
+ border:1px solid rgba(255,255,255,.1);
+ border-radius:22px;
+ padding:18px;
+}
+
+.ad-preview-head{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin-bottom:12px;
+}
+
+.ad-preview-head i{
+ width:34px;
+ height:34px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#fff0cc,#a8793a);
+ display:block;
+}
+
+.ad-preview-head b{
+ display:block;
+ font-size:14px;
+ color:#f7f5f0;
+}
+
+.ad-preview-head small{
+ color:#9d9ba6;
+ font-size:12px;
+}
+
+.ad-preview-art{
+ height:125px;
+ border-radius:14px;
+ background:radial-gradient(circle at 75% 25%,#fff0cc 0 16px,transparent 17px),linear-gradient(165deg,#2b2350,#8a5a45 65%,#e8b36a);
+ display:flex;
+ align-items:flex-end;
+ padding:14px;
+ font:800 17px/1.2 Manrope,sans-serif;
+ color:#fff;
+}
+
 /* Installation */
 
 .install{
@@ -805,6 +913,7 @@ footer{
 }
 
 .footlinks{display:flex;gap:20px}
+.footlinks a:hover{color:#111820}
 
 .company-brand{
  display:flex;
@@ -858,7 +967,8 @@ footer{
  .section{padding:72px 0}
  .featuregrid{grid-template-columns:1fr}
  .feature{min-height:auto}
- .split{grid-template-columns:1fr;gap:28px}
+ .split,.advertiser-box{grid-template-columns:1fr;gap:28px}
+ .advertiser-box{padding:32px 24px}
  .visual{min-height:280px}
  .steps{grid-template-columns:1fr}
  .foot{flex-direction:column;text-align:center}
@@ -904,6 +1014,7 @@ Skyline
 
 <div class="navlinks">
 <a href="#features">Features</a>
+<a href="#advertise">Advertise</a>
 <a href="#install">How to install</a>
 <a href="#faq">FAQ</a>
 <a class="navcta" href="#download">Get the app</a>
@@ -925,7 +1036,9 @@ Skyline
 Download for Android
 </a>
 
-<a class="btn secondary" href="#features">Explore Skyline <span aria-hidden="true">↘</span></a>
+<a class="btn secondary" href="https://yfinfinia.github.io/SkyLine-Studio/" target="_blank" rel="noopener">
+Become an Advertiser <span aria-hidden="true">↗</span>
+</a>
 </div>
 
 <p class="note">Free Android download. Latest release hosted on GitHub.</p>
@@ -965,7 +1078,7 @@ Download for Android
 <div class="post">
 <div class="user"><i class="avatar"></i> Ayesha</div>
 <div class="photo"></div>
-<div class="icons">♡　◯　↗</div>
+<div class="icons">♡ ◯ ↗</div>
 <div class="postline"></div>
 <div class="postline short"></div>
 </div>
@@ -973,7 +1086,7 @@ Download for Android
 <div class="post">
 <div class="user"><i class="avatar"></i> Bilal</div>
 <div class="photo" style="height:105px;background:linear-gradient(145deg,#cbd3dc,#596879 55%,#202a37)"></div>
-<div class="icons">♡　◯　↗</div>
+<div class="icons">♡ ◯ ↗</div>
 <div class="postline"></div>
 </div>
 </div>
@@ -1071,6 +1184,30 @@ Download for Android
 </div>
 </section>
 
+<section class="advertiser-wrap wrap" id="advertise">
+<div class="advertiser-box">
+<div>
+<span class="advertiser-badge">Skyline Studio</span>
+<h2>Become an <span>advertiser</span> on Skyline.</h2>
+<p>Promote your brand, product or page directly in the Skyline feed. Sign in with your Skyline account on Skyline Studio and launch your first campaign.</p>
+<a class="btn gold" href="https://yfinfinia.github.io/SkyLine-Studio/" target="_blank" rel="noopener">
+Open Skyline Studio <span aria-hidden="true">↗</span>
+</a>
+</div>
+
+<div class="ad-preview" aria-hidden="true">
+<div class="ad-preview-head">
+<i></i>
+<div>
+<b>Your Brand</b>
+<small>Sponsored • Skyline</small>
+</div>
+</div>
+<div class="ad-preview-art">Your story,<br>seen here.</div>
+</div>
+</div>
+</section>
+
 <section class="install" id="install">
 <div class="wrap installbox">
 <div class="kicker">Get started</div>
@@ -1112,6 +1249,11 @@ Download for Android
 </details>
 
 <details>
+<summary>How can I advertise on Skyline?</summary>
+<p>First create your account on the Skyline app, then visit <a href="https://yfinfinia.github.io/SkyLine-Studio/" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">Skyline Studio</a> to download the advertiser app and publish your ads.</p>
+</details>
+
+<details>
 <summary>Why is Skyline not on Google Play?</summary>
 <p>Skyline is currently distributed through its official website and GitHub release page.</p>
 </details>
@@ -1134,12 +1276,18 @@ Download for Android
 <h2>Find your people on Skyline.</h2>
 <p>Download Skyline for Android and join the conversation.</p>
 
+<div class="actions">
 <a class="btn primary js-download" href="https://github.com/YFInfinia/SkyLine/releases/tag/v1.0.0">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <path d="M12 3v12m0 0 5-5m-5 5-5-5M4 17v3h16v-3"/>
 </svg>
 Download Skyline
 </a>
+
+<a class="btn secondary" href="https://yfinfinia.github.io/SkyLine-Studio/" target="_blank" rel="noopener">
+Become an Advertiser <span aria-hidden="true">↗</span>
+</a>
+</div>
 </div>
 </section>
 
@@ -1159,6 +1307,7 @@ Skyline
 <span>© 2026 Skyline. All rights reserved.</span>
 
 <div class="footlinks">
+<a href="https://yfinfinia.github.io/SkyLine-Studio/" target="_blank" rel="noopener">Advertise</a>
 <a href="#faq">Help</a>
 <a href="https://github.com/YFInfinia/SkyLine">GitHub</a>
 </div>
